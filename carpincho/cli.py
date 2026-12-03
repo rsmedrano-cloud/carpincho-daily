@@ -17,8 +17,11 @@ import yaml
 from . import acertijo, arte, curar, epub, estado, lectura, llm, mate, puntas, sources
 
 RAIZ = Path(__file__).resolve().parent.parent
-# Otra carpeta de configuración con CARPINCHO_CONFIG (p. ej. para tener varios diarios).
-CONFIG = Path(os.environ.get("CARPINCHO_CONFIG") or RAIZ / "config").expanduser()
+# La configuración: CARPINCHO_CONFIG si está (p. ej. para tener varios diarios); si no, la que escribe
+# `carpincho iniciar` en ~/.config/carpincho-daily; si no hay, la del repo (config/).
+_XDG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "carpincho-daily"
+CONFIG = Path(os.environ.get("CARPINCHO_CONFIG")
+              or (_XDG if (_XDG / "sources.yaml").exists() else RAIZ / "config")).expanduser()
 
 
 def log(msg: str) -> None:
@@ -326,10 +329,18 @@ def main(argv=None):
     m.add_argument("--guardar", type=int, default=7, help="ediciones que quedan en la carpeta (7)")
     m.add_argument("--marcar", action="store_true",
                    help="anotar notas y número (no se repiten); --publicar marca siempre")
+    sub.add_parser("iniciar", help="interactive setup: writes your config step by step (GUIDE.md)")
     lec = sub.add_parser("lectura", help="qué notas terminaste, empezaste o salteaste (stats de KOReader)")
     lec.add_argument("--dias", type=int, default=30)
     args = ap.parse_args(argv)
 
+    if args.cmd == "iniciar":
+        from . import iniciar
+        try:
+            iniciar.main()
+        except (KeyboardInterrupt, EOFError):
+            print("\nSetup interrupted; nothing else was changed.")
+        return
     if args.cmd == "lectura":
         for n in lectura.notas(date.today() - timedelta(days=args.dias)):
             print(f"{n['dia']} N.º{n['numero']:<3} {n['estado']:<10} {n['cobertura']:>4.0%} {n['segundos'] // 60:>3} min"

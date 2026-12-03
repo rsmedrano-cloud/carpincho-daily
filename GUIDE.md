@@ -7,6 +7,10 @@ This guide gets you from an empty head to *your* morning paper in two parts:
 2. **Curate it from your reading.** Read three or four editions, look at what happened, and use the table
    of symptoms at the end to see which knob to turn.
 
+**The fast way:** `uv run carpincho iniciar` asks these same questions and writes the config for you (to
+`~/.config/carpincho-daily/`, which takes precedence over the examples in `config/`). Read on to know what
+each answer does, or to edit the files by hand later.
+
 Keep one test command at hand. It builds without numbering the issue or marking anything as published, so you
 can run it as often as you like:
 

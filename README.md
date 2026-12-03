@@ -57,17 +57,27 @@ feeds / APIs ──► filters (your regex safety net + "already published" stat
 - [KOReader](https://koreader.rocks) on the reader, [Syncthing](https://syncthing.net) on both ends
 - Optional: `gh` logged in (GitHub section), `glab` (GitLab activity box)
 
-## Quick start
+## Install
 
 ```sh
-git clone https://github.com/<you>/carpincho-daily && cd carpincho-daily
-uv sync
-uv run carpincho edicion --sin-llm --prueba "first try"   # builds out/carpincho-<date>-prueba.epub
+curl -fsSL https://raw.githubusercontent.com/rsmedrano-cloud/carpincho-daily/main/install.sh | bash
 ```
 
-Open the EPUB in KOReader (or any reader) to see it. Then follow **[GUIDE.md](GUIDE.md)**: it walks you from
-"what do I want to read in the morning?" to your own config, one question at a time, and then shows how to
-tune it from what you actually read.
+It installs [uv](https://docs.astral.sh/uv/) if needed (no root), clones the repo into `~/carpincho-daily`, and
+starts a **step-by-step setup**: ten questions, the same as **[GUIDE.md](GUIDE.md)**. It checks your feeds,
+Ollama and Telegram channels as you go, writes your config to `~/.config/carpincho-daily/`, can install the
+daily timer, and builds a first test edition. [Read the script](install.sh) first if you like; it's short.
+
+By hand:
+
+```sh
+git clone https://github.com/rsmedrano-cloud/carpincho-daily && cd carpincho-daily
+uv sync
+uv run carpincho iniciar                                  # the setup
+uv run carpincho edicion --sin-llm --prueba "first try"   # or just look at the example paper first
+```
+
+After a few editions, **[GUIDE.md](GUIDE.md)** part 2 shows how to tune it from what you actually read.
 
 ```sh
 uv run carpincho edicion                                   # with the LLM, into out/
@@ -78,8 +88,10 @@ uv run carpincho lectura                                   # what you finished, 
 ## Files
 
 ```
-config/sources.yaml     the paper: name, LLM, sections and feeds, puntas, both sides, budget
-config/interests.yaml   the reader: profile for the LLM, exclusion rules, GitHub topics
+config/sources.yaml     example of the paper: name, LLM, sections and feeds, puntas, both sides, budget
+config/interests.yaml   example of the reader: profile for the LLM, exclusion rules, GitHub topics
+                        (yours live in ~/.config/carpincho-daily/ once you run the setup; until then
+                        these examples are used)
 config/acertijos.yaml   classic riddles (Spanish), used in order without repeats
 deploy/                 systemd user service + timer
 carpincho/              the code (cli.py is the entry point)
