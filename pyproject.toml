@@ -1,0 +1,22 @@
+[project]
+name = "carpincho-daily"
+version = "0.1.0"
+description = "Diario EPUB diario para KOReader"
+requires-python = ">=3.11"
+dependencies = [
+    "feedparser>=6",
+    "trafilatura>=1.12",
+    "pyyaml>=6",
+    "pillow>=10",
+    "pypdf>=5",
+]
+
+[project.scripts]
+carpincho = "carpincho.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["carpincho"]

@@ -1,0 +1,14 @@
+[Unit]
+Description=Carpincho Daily: build today's edition
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Where you cloned the repo.
+WorkingDirectory=%h/carpincho-daily
+# systemd --user doesn't load your shell's PATH: uv, gh and glab usually live in ~/.local/bin.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# The folder your e-reader syncs (Syncthing, send-only on this side).
+ExecStart=%h/.local/bin/uv run --frozen carpincho edicion --marcar --publicar %h/carpincho/ediciones
+TimeoutStartSec=45min
+Nice=10

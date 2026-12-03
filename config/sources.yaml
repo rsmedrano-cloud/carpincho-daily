@@ -1,0 +1,100 @@
+# Carpincho Daily: what goes into the paper and where it comes from.
+# Keys are in Spanish (the paper is in Spanish); every one is explained here and in GUIDE.md.
+# Anything optional can be deleted or commented out: that part of the paper just doesn't show up.
+
+diario:
+  nombre: "Carpincho Daily"            # masthead, cover and book title. Call it whatever you like.
+  lema: "Lectura larga para la mañana" # the line under the masthead
+  pais: Argentina                      # whose politics and economy the LLM should care about
+  ciudad: "Buenos Aires"               # "times are Buenos Aires time" under the headlines
+  zona_horaria: "America/Argentina/Buenos_Aires"   # tz database name for those times
+
+# The local LLM that picks, trims and translates. Without it (or with --sin-llm) the paper still comes out,
+# in feed order and with the feeds' own summaries.
+llm:
+  modelo: "qwen3:8b"                   # any Ollama model that does JSON output; 7–14B is plenty
+  url: "http://127.0.0.1:11434"        # Ollama on this machine (or http://other-host:11434)
+  # ssh: gpu-box                       # or: Ollama listens on 127.0.0.1 on that host; an ssh tunnel is
+                                       # opened for the run and closed after (needs key-based ssh)
+
+# Reading budget in minutes, counting every article (both sides, sections and GitHub).
+# Over budget: the last article of the fullest section goes, then GitHub projects. 0 = no limit.
+presupuesto_minutos: 30
+
+# Argentina only: the dollar rates (dolarapi.com) and country risk on the front page. Delete for other countries.
+# mercados: dolar_ar
+
+# Optional: yesterday in one of your own GitLab projects (needs `glab` logged in), as a box in the GitHub section.
+# taller: {gitlab: "group/project", titulo: "My project"}
+
+# "Puntas": one-line headlines of what is happening, with no newspaper in between. Public Telegram channels
+# read through the t.me/s/ web preview (no account), plus yesterday's Wikipedia "Current events" portal.
+# The LLM picks the most relevant ones and translates them into one sentence each.
+puntas:
+  horas: 24
+  max: 10
+  wikipedia: true
+  telegram:
+    - {canal: insiderpaper, nombre: "Insider Paper", lang: en}
+    # - {canal: some_wire_channel, nombre: "Its name", lang: es}
+
+# "Las dos veredas" (both sides of the street): the same political story told by an outlet close to the
+# government and one from the opposition, paired automatically. Replace with your own country's outlets,
+# or set temas: 0 to drop the section.
+veredas:
+  titulo: Argentina
+  temas: 1                              # how many stories (each one is two articles)
+  # rotulos: {oficialista: "Close to the government", opositor: "From the opposition"}
+  lados:
+    oficialista:
+      - {url: "https://www.infobae.com/arc/outboundfeeds/rss/category/politica/", fuente: "Infobae", lang: es}
+      - {url: "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/politica/", fuente: "La Nación", lang: es}
+    opositor:
+      - {url: "https://www.pagina12.com.ar/arc/outboundfeeds/rss/", fuente: "Página/12", lang: es}
+      - {url: "https://www.eldiarioar.com/rss/", fuente: "elDiarioAR", lang: es}
+
+# Optional: a niche you love but only want now and then ("Tolkien, por ahí"). At most one article every
+# cada_dias days, opening the section marked with nicho: true. Candidates are articles from that section's
+# feeds that mention one of the palabras, plus (optionally) the links in a periodic round-up blog.
+# nicho:
+#   nombre: "Tolkien, por ahí"
+#   palabras: [tolkien]
+#   cada_dias: 7
+#   max: 1
+#   min_palabras: 600
+#   consigna: "Only if it has substance (philology, essays, criticism). No adaptations or merchandise."
+#   gleanings: "https://jurn.link/spyders/feed/"      # round-up blog feed (optional)
+#   gleanings_titulo: "Tolkien Gleanings"              # only posts whose title has this
+#   gleanings_marca: "/category/tolkien-gleanings/"    # text right before and after the post body
+#   entregas: 2                                        # how many recent round-ups to read
+
+# The sections. consigna = the brief the LLM gets for that section (write it like you'd brief an editor).
+# notas = articles per edition; max_minutos = skip longer ones (they wait for another day);
+# min_palabras = skip pages whose extracted text is shorter (paywalls, teasers).
+secciones:
+  - nombre: "Para pensar"
+    slug: pensar
+    consigna: "Essays that make you think: ideas, history, philosophy, science, literature. Depth over news."
+    notas: 1
+    max_minutos: 15
+    min_palabras: 400
+    # nicho: true
+    feeds:
+      - {url: "https://www.noemamag.com/feed/", fuente: "Noema", lang: en}
+      - {url: "https://aeon.co/feed.rss", fuente: "Aeon", lang: en}
+      - {url: "https://www.themarginalian.org/feed/", fuente: "The Marginalian", lang: en}
+      - {url: "https://asteriskmag.com/feed", fuente: "Asterisk", lang: en}
+      - {url: "https://daily.jstor.org/feed/", fuente: "JSTOR Daily", lang: en}
+      - {url: "https://publicdomainreview.org/rss.xml", fuente: "The Public Domain Review", lang: en}
+      - {url: "https://letraslibres.com/feed/", fuente: "Letras Libres", lang: es}
+      - {url: "https://www.jotdown.es/feed/", fuente: "Jot Down", lang: es}
+  - nombre: "Tecnología"
+    slug: tecnologia
+    consigna: "Technology with substance: hardware, software, systems, the industry with numbers. No product launches, consumer reviews or newsletters."
+    notas: 2
+    max_minutos: 10
+    feeds:
+      - {url: "https://spectrum.ieee.org/feeds/feed.rss", fuente: "IEEE Spectrum", lang: en}
+      - {url: "https://feeds.arstechnica.com/arstechnica/index", fuente: "Ars Technica", lang: en}
+      - {url: "https://restofworld.org/feed/latest", fuente: "Rest of World", lang: en}
+      - {url: "https://www.quantamagazine.org/feed/", fuente: "Quanta Magazine", lang: en}

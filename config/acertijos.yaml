@@ -1,0 +1,333 @@
+# Acertijos clásicos para la página del mate. Salen en orden, sin repetirse (el id queda marcado en
+# ~/carpincho/estado.json); cuando se acaban, vuelve el que salió hace más tiempo. Se pueden agregar al final.
+# respuesta: lo corto; explicacion: el porqué (va en la página de soluciones, al final de la edición).
+
+- id: lamparita
+  enunciado: >-
+    Afuera de una habitación cerrada hay tres interruptores; adentro, una sola lamparita. Podés tocar los
+    interruptores todo lo que quieras, pero podés entrar una sola vez. ¿Cómo sabés cuál la prende?
+  respuesta: Por el calor de la lamparita.
+  explicacion: >-
+    Prendés el primero unos minutos, lo apagás, prendés el segundo y entrás. Si está encendida, es el segundo;
+    si está apagada pero caliente, el primero; si está apagada y fría, el tercero.
+
+- id: bate
+  enunciado: >-
+    Un bate y una pelota cuestan $1,10 entre los dos. El bate cuesta un peso más que la pelota.
+    ¿Cuánto cuesta la pelota?
+  respuesta: Cinco centavos.
+  explicacion: >-
+    La respuesta que salta sola, diez centavos, no da: el bate costaría $1,10 y el total, $1,20. Con la pelota
+    a $0,05, el bate cuesta $1,05 y suman $1,10.
+
+- id: baldes
+  enunciado: >-
+    Tenés una canilla y dos baldes sin marcas, uno de 3 litros y otro de 5. ¿Cómo medís exactamente 4 litros?
+  respuesta: Llenando dos veces el de 5 y descontando lo que entra en el de 3.
+  explicacion: >-
+    Llenás el de 5 y con él llenás el de 3: quedan 2 en el de 5. Vaciás el de 3 y le pasás esos 2. Volvés a
+    llenar el de 5 y completás el de 3, al que le entra un solo litro: en el de 5 quedan 4.
+
+- id: caracol
+  enunciado: >-
+    Un caracol está en el fondo de un pozo de 10 metros. De día sube 3 metros y de noche resbala 2.
+    ¿En cuántos días sale?
+  respuesta: En 8 días.
+  explicacion: >-
+    Cada día completo avanza un metro, así que al terminar la séptima noche está a 7 metros. El octavo día
+    sube 3, llega a 10 y sale antes de resbalar.
+
+- id: cuerdas
+  enunciado: >-
+    Tenés dos mechas que tardan una hora cada una en quemarse, pero se queman de forma despareja (la mitad
+    de la mecha no tarda media hora). ¿Cómo medís 45 minutos?
+  respuesta: Prendiendo una de las mechas por las dos puntas.
+  explicacion: >-
+    Prendés la primera por las dos puntas y la segunda por una sola. La primera se consume en media hora.
+    En ese momento prendés la otra punta de la segunda: le quedaba media hora y ahora tarda la mitad,
+    15 minutos. 30 + 15 = 45.
+
+- id: rio
+  enunciado: >-
+    Un campesino tiene que cruzar un río con un lobo, una cabra y un repollo. En el bote entra él y una sola
+    cosa más. Si deja solos al lobo y la cabra, el lobo se la come; si deja solos a la cabra y el repollo, la
+    cabra se lo come. ¿Cómo cruza todo?
+  respuesta: Llevando y trayendo a la cabra.
+  explicacion: >-
+    Cruza la cabra y vuelve solo. Cruza el lobo y vuelve con la cabra. Cruza el repollo (queda con el lobo,
+    que no lo come) y vuelve solo. Por último cruza la cabra.
+
+- id: pescadores
+  enunciado: >-
+    Dos padres y dos hijos salen a pescar. Cada uno saca un pescado y vuelven con tres en total, sin haber
+    perdido ninguno. ¿Cómo puede ser?
+  respuesta: Son tres personas.
+  explicacion: Abuelo, padre e hijo. El del medio es padre e hijo a la vez.
+
+- id: monty
+  enunciado: >-
+    En un concurso hay tres puertas: detrás de una hay un auto y detrás de las otras dos, una cabra. Elegís
+    una. El conductor, que sabe dónde está el auto, abre otra de las puertas, muestra una cabra y te ofrece
+    cambiar por la que queda cerrada. ¿Te conviene cambiar?
+  respuesta: Sí. Cambiando ganás dos de cada tres veces.
+  explicacion: >-
+    Tu primera elección acierta una vez de cada tres. El conductor nunca abre la puerta del auto, así que
+    cuando te equivocaste al principio (dos de cada tres veces) el auto está justo en la puerta que queda.
+
+- id: balanza9
+  enunciado: >-
+    Tenés nueve bolitas iguales, pero una pesa un poco más que las otras. Con una balanza de dos platillos,
+    ¿cómo la encontrás en solo dos pesadas?
+  respuesta: Separándolas en tres grupos de tres.
+  explicacion: >-
+    Ponés un grupo en cada platillo. Si se equilibran, la pesada está en el grupo que quedó afuera; si no, en
+    el platillo que baja. De ese grupo, ponés una bolita de cada lado: el mismo razonamiento te dice cuál es.
+
+- id: retrato
+  enunciado: >-
+    Un hombre mira un retrato y dice: «Hermanos y hermanas no tengo, pero el padre de este hombre es el hijo
+    de mi padre». ¿Quién está en el retrato?
+  respuesta: Su hijo.
+  explicacion: >-
+    Si no tiene hermanos, «el hijo de mi padre» es él mismo. Entonces el padre del retratado es él: el del
+    retrato es su hijo.
+
+- id: carrera
+  enunciado: En una carrera pasás al que va segundo. ¿En qué puesto quedás?
+  respuesta: Segundo.
+  explicacion: Ocupás su lugar; el primero sigue adelante.
+
+- id: pastillas
+  enunciado: >-
+    El médico te da tres pastillas y te dice que tomes una cada media hora. ¿Cuánto te duran?
+  respuesta: Una hora.
+  explicacion: La primera al empezar, la segunda a la media hora y la tercera a la hora.
+
+- id: maria
+  enunciado: "El padre de María tiene cinco hijas: Nana, Nene, Nini y Nono. ¿Cómo se llama la quinta?"
+  respuesta: María.
+  explicacion: Está en la primera palabra.
+
+- id: ladrillo
+  enunciado: Un ladrillo pesa un kilo más medio ladrillo. ¿Cuánto pesa el ladrillo?
+  respuesta: Dos kilos.
+  explicacion: Si medio ladrillo más un kilo es un ladrillo entero, el kilo es la otra mitad.
+
+- id: mosca
+  enunciado: >-
+    Dos trenes están a 100 km y van uno hacia el otro, cada uno a 50 km/h. Una mosca sale de uno de ellos a
+    75 km/h, llega al otro, da la vuelta, y así sin parar hasta que los trenes se cruzan. ¿Cuántos kilómetros
+    recorre la mosca?
+  respuesta: 75 km.
+  explicacion: >-
+    No hace falta sumar los tramos: los trenes se acercan a 100 km/h y se cruzan en una hora. En una hora,
+    la mosca hace 75 km.
+
+- id: cumpleanos
+  enunciado: >-
+    ¿Cuántas personas tiene que haber en una sala para que sea más probable que no que dos de ellas cumplan
+    años el mismo día?
+  respuesta: "23."
+  explicacion: >-
+    Parece poco porque uno piensa en coincidir con alguien en particular, pero con 23 personas hay 253 pares
+    posibles, y la probabilidad de que ningún par coincida ya baja de la mitad (queda en 49 %).
+
+- id: guardias
+  enunciado: >-
+    Hay dos puertas: una lleva a la salida y la otra no. Frente a ellas, dos guardias: uno siempre dice la
+    verdad y el otro siempre miente, y no sabés cuál es cuál. Podés hacerle una sola pregunta a uno solo.
+    ¿Qué le preguntás?
+  respuesta: "«¿Qué puerta me diría el otro guardia que es la salida?», y vas por la contraria."
+  explicacion: >-
+    Si le preguntás al sincero, te informa con verdad la mentira del otro; si le preguntás al mentiroso,
+    te miente sobre la verdad del otro. En los dos casos te señalan la puerta equivocada.
+
+- id: relojes
+  enunciado: >-
+    Tenés dos relojes de arena: uno de 7 minutos y otro de 4. ¿Cómo medís exactamente 9 minutos?
+  respuesta: Dando vuelta el de 7 dos veces.
+  explicacion: >-
+    Arrancás los dos juntos. A los 4 minutos termina el chico: lo das vuelta. A los 7 termina el grande: lo
+    das vuelta. A los 8 termina el chico otra vez; el grande ya dejó caer un minuto de arena: lo das vuelta y
+    ese minuto vuelve a caer. Termina a los 9.
+
+- id: hermanos
+  enunciado: >-
+    Un chico dice: «Tengo tantos hermanos como hermanas». Su hermana dice: «Yo tengo el doble de hermanos que
+    de hermanas». ¿Cuántos varones y cuántas mujeres son?
+  respuesta: Cuatro varones y tres mujeres.
+  explicacion: >-
+    Él tiene 3 hermanos y 3 hermanas. Ella tiene 4 hermanos y 2 hermanas: el doble.
+
+- id: edad
+  enunciado: >-
+    «Anteayer tenía 20 años y el año que viene voy a cumplir 23». ¿Cómo puede ser cierto?
+  respuesta: Lo dice el 1.º de enero y cumple el 31 de diciembre.
+  explicacion: >-
+    El 30 de diciembre tenía 20; el 31 cumplió 21; este año cumple 22 y el que viene, 23.
+
+- id: monopoly
+  enunciado: >-
+    Un hombre empuja su auto hasta un hotel y en ese momento sabe que está en la ruina. ¿Qué pasó?
+  respuesta: Está jugando al Monopoly.
+  explicacion: Cayó con su ficha, el autito, en una propiedad con hotel ajena y no le alcanza para pagar.
+
+- id: ascensor
+  enunciado: >-
+    Un hombre vive en un décimo piso. Para bajar toma el ascensor hasta planta baja, pero para subir lo toma
+    solo hasta el séptimo y sigue por la escalera, salvo cuando llueve o cuando sube con alguien. ¿Por qué?
+  respuesta: Es bajito.
+  explicacion: >-
+    No llega al botón del 10, sí al del 7. Los días de lluvia lo aprieta con el paraguas, y si sube con
+    alguien, le pide que lo apriete.
+
+- id: medias
+  enunciado: >-
+    En un cajón hay 10 medias negras y 10 blancas, todas sueltas. Está oscuro. ¿Cuántas tenés que sacar para
+    asegurarte un par del mismo color?
+  respuesta: Tres.
+  explicacion: Con dos colores, entre tres medias por lo menos dos coinciden.
+
+- id: gallina
+  enunciado: >-
+    Si una gallina y media pone un huevo y medio en un día y medio, ¿cuántos huevos pone una gallina en un día?
+  respuesta: Dos tercios de huevo.
+  explicacion: >-
+    Una gallina (un tercio menos de gallinas) pone un huevo en un día y medio. En un día, dos tercios de eso.
+
+- id: papas
+  enunciado: >-
+    Tenés 100 kilos de papas que son 99 % agua. Las dejás secar hasta que son 98 % agua. ¿Cuánto pesan ahora?
+  respuesta: 50 kilos.
+  explicacion: >-
+    Lo que no es agua (1 kilo) no cambia. Antes era el 1 % del total; ahora tiene que ser el 2 %, así que el
+    total es la mitad: 50 kilos.
+
+- id: tren-electrico
+  enunciado: >-
+    Un tren eléctrico va hacia el norte y el viento sopla hacia el sur. ¿Para qué lado va el humo?
+  respuesta: Para ninguno.
+  explicacion: Los trenes eléctricos no echan humo.
+
+- id: restar
+  enunciado: "¿Cuántas veces le podés restar 5 a 25?"
+  respuesta: Una.
+  explicacion: Después de la primera ya no le restás a 25, le restás a 20.
+
+- id: escalera-barco
+  enunciado: >-
+    Un barco tiene una escalera colgada por el costado; los escalones están a 30 cm y el agua cubre los dos
+    primeros. La marea sube un metro. ¿Cuántos escalones quedan bajo el agua?
+  respuesta: Los mismos dos.
+  explicacion: El barco flota y sube con la marea, y la escalera con él.
+
+- id: cajas
+  enunciado: >-
+    Tres cajas tienen etiquetas: «manzanas», «naranjas» y «mezcla». Todas las etiquetas están mal puestas.
+    Sacando una sola fruta de una sola caja, sin mirar adentro, ¿cómo sabés qué tiene cada una?
+  respuesta: Sacando de la que dice «mezcla».
+  explicacion: >-
+    Como la etiqueta está mal, esa caja tiene un solo tipo de fruta; digamos que sacás una manzana: son las
+    manzanas. La que dice «naranjas» no puede tener naranjas (etiqueta mal) ni manzanas (ya están): es la
+    mezcla. La que dice «manzanas» tiene las naranjas.
+
+- id: reloj
+  enunciado: A las 3 y cuarto, ¿qué ángulo forman las agujas del reloj?
+  respuesta: 7,5 grados.
+  explicacion: >-
+    El minutero está justo en el 3, pero la aguja de las horas ya avanzó un cuarto del camino hacia el 4:
+    un cuarto de 30 grados.
+
+- id: tronco
+  enunciado: Cortar un tronco en 4 pedazos lleva 12 minutos. ¿Cuánto lleva cortarlo en 8?
+  respuesta: 28 minutos.
+  explicacion: >-
+    Para 4 pedazos hacen falta 3 cortes, 4 minutos cada uno. Para 8 pedazos, 7 cortes: 28 minutos.
+
+- id: trillizos
+  enunciado: >-
+    Dos chicos nacieron el mismo día del mismo año, de la misma madre, y no son mellizos. ¿Cómo puede ser?
+  respuesta: Son trillizos (o más).
+  explicacion: Con un tercer hermano del mismo parto ya no son mellizos.
+
+- id: sobrevivientes
+  enunciado: >-
+    Un avión cae justo sobre la frontera entre dos países. ¿De qué lado entierran a los sobrevivientes?
+  respuesta: De ninguno.
+  explicacion: A los sobrevivientes no se los entierra.
+
+- id: meses
+  enunciado: "¿Cuántos meses del año tienen 28 días?"
+  respuesta: Los doce.
+  explicacion: Todos tienen por lo menos 28 días; febrero es el único que a veces no tiene más.
+
+- id: mentirosos
+  enunciado: >-
+    Ana dice que Bruno miente. Bruno dice que Carla miente. Carla dice que Ana y Bruno mienten los dos.
+    Cada uno o miente siempre o dice siempre la verdad. ¿Quién dice la verdad?
+  respuesta: Solo Bruno.
+  explicacion: >-
+    Si Carla dijera la verdad, Ana mentiría, y entonces Bruno diría la verdad, contra lo que dice Carla:
+    imposible. Así que Carla miente; Bruno, que lo dice, es sincero; y Ana, que dice que Bruno miente, miente.
+
+- id: puente
+  enunciado: >-
+    Cuatro personas tienen que cruzar de noche un puente que aguanta a dos por vez, con una sola linterna que
+    tiene que ir siempre con quien cruza. Tardan 1, 2, 5 y 10 minutos; de a dos, van al paso del más lento.
+    ¿Pueden cruzar todos en 17 minutos?
+  respuesta: Sí, haciendo que los dos lentos crucen juntos.
+  explicacion: >-
+    Cruzan 1 y 2 (2 min). Vuelve 1 (3). Cruzan 5 y 10 (13). Vuelve 2 (15). Cruzan 1 y 2 (17).
+
+- id: apretones
+  enunciado: >-
+    En una reunión hay diez personas y cada una le da la mano una vez a cada una de las demás. ¿Cuántos
+    apretones de mano hay?
+  respuesta: "45."
+  explicacion: "Cada uno da 9, son 90, pero así cada apretón se cuenta dos veces: 45."
+
+- id: polilla
+  enunciado: >-
+    En un estante hay una enciclopedia de tres tomos, en orden, con el lomo hacia afuera. Una polilla empieza
+    en la primera página del tomo 1 y come en línea recta hasta la última página del tomo 3. ¿Qué tomos
+    atraviesa?
+  respuesta: Solo el tomo 2 (y las tapas).
+  explicacion: >-
+    Con el libro parado y el lomo hacia vos, la primera página del tomo 1 queda del lado derecho, pegada al
+    tomo 2, y la última del tomo 3 queda del lado izquierdo, también pegada al 2.
+
+- id: maquinas
+  enunciado: >-
+    Si 5 máquinas hacen 5 tornillos en 5 minutos, ¿cuánto tardan 100 máquinas en hacer 100 tornillos?
+  respuesta: 5 minutos.
+  explicacion: Cada máquina hace un tornillo en 5 minutos, trabajen cuantas trabajen.
+
+- id: nenufares
+  enunciado: >-
+    En un lago hay nenúfares, y cada día la superficie que cubren se duplica. Tardan 48 días en cubrir todo
+    el lago. ¿Cuántos días tardan en cubrir la mitad?
+  respuesta: "47."
+  explicacion: Si se duplica cada día, el día anterior a cubrirlo todo cubría la mitad.
+
+- id: velas
+  enunciado: >-
+    Con los restos de tres velas se hace una vela nueva. Tenés nueve velas. ¿Cuántas velas podés prender en
+    total?
+  respuesta: Trece.
+  explicacion: >-
+    Prendés 9 y con los restos hacés 3 nuevas. Las prendés y con esos restos hacés 1 más. Con un solo resto
+    ya no alcanza: 9 + 3 + 1 = 13.
+
+- id: dados
+  enunciado: >-
+    En un dado común, las caras opuestas suman siete. Si ves un 1 arriba y un 2 adelante, ¿qué número hay
+    abajo y cuál atrás?
+  respuesta: Abajo el 6 y atrás el 5.
+  explicacion: El opuesto del 1 es el 6; el del 2, el 5.
+
+- id: hijo-cirujano
+  enunciado: >-
+    Un padre y su hijo tienen un accidente. El padre muere y el hijo llega grave al hospital. El cirujano de
+    guardia lo ve y dice: «No puedo operarlo, es mi hijo». ¿Cómo puede ser?
+  respuesta: El cirujano es su madre.
+  explicacion: Nadie dijo que el cirujano fuera un hombre.

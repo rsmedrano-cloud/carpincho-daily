@@ -1,0 +1,49 @@
+# Who reads this paper and what they like. GUIDE.md walks you through filling it in.
+
+# The reader profile goes to the LLM word for word, with every request. It is the single most important
+# thing to get right. Write it in the third person, as a brief to an editor who has never met you:
+# who you are, when and where you read, what you want more of, what you never want to see.
+# (Spanish or English both work; the paper comes out in Spanish either way.)
+perfil: |
+  [Who you are, in one line: e.g. "Software developer, reads on an e-reader with breakfast".]
+  [What you want: e.g. "Long pieces that make you think: history, science, technology told with substance".]
+  [Topics you love, and how much: e.g. "Space exploration, but only when there is real data".]
+  [What you can't stand: e.g. "Listicles, sponsored content, self-help, hot takes, product announcements".]
+  [For the GitHub section: e.g. "Projects you can actually run or build, not empty repos or marketing".]
+
+# Hard filters on title and summary (regular expressions, case-insensitive). These run before the LLM
+# and don't depend on it: they are the safety net. Each group has a name that shows up in the log
+# ("– fuera (resumenes): ...") so you can see what each rule is catching.
+excluir:
+  resumenes:            # newsletters that bundle ten things into one post
+    - "^the download:"
+    - "^(weekly|daily) (digest|roundup)"
+  # un_tema_que_odio:
+  #   - some phrase
+  #   - "\\bword\\b"
+
+# Same idea, but checked against the extracted text (first and last paragraphs): paid content.
+excluir_texto:
+  patrocinado:
+    - produced by insights
+    - (sponsored|patrocinado) (content|contenido)
+    - in (association|partnership) with
+    - this content was produced
+
+# The GitHub section: new repositories by topic, with a quota per group so that the most-starred thing
+# of the moment doesn't win every day. Needs the `gh` CLI logged in. Delete the whole block to drop it.
+github:
+  titulo: "GitHub"
+  consigna: "Projects to run or build: self-hosted apps, terminal tools, hardware. No AI agent tooling, empty repos or awesome-lists."
+  grupos:
+    self-hosted: {temas: [selfhosted, self-hosted, homelab], cupo: 2}
+    tui:         {temas: [tui, ratatui, terminal-ui], cupo: 1}
+    # hardware:  {temas: [raspberry-pi, esp32, e-paper], cupo: 1}
+  dias: 21              # repos created in the last N days
+  estrellas_min: 15
+  excluir_topics: [ai-agents, mcp-server, llm-agent]
+  # Releases from the last week of software you actually run, as a short list.
+  corres:
+    - koreader/koreader
+    - syncthing/syncthing
+    - ollama/ollama

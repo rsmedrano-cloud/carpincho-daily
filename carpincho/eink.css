@@ -1,0 +1,88 @@
+/* Carpincho Daily: formato bolsillo para crengine (KOReader) en un Kaleido 3 de 6,13".
+   Texto siempre negro (el color baja a 150 ppi); el color queda para la tapa y las fotos.
+   Sin columnas CSS: crengine no las soporta. El cuerpo usa la tipografía que elijas en KOReader. */
+
+@font-face { font-family: "Carpincho Fraktur"; src: url(fonts/fraktur.ttf); }
+@font-face { font-family: "Old Standard"; font-weight: bold; src: url(fonts/oldstandard-bold.ttf); }
+@font-face { font-family: "Old Standard"; font-style: italic; src: url(fonts/oldstandard-italic.ttf); }
+@font-face { font-family: "Old Standard"; src: url(fonts/oldstandard-regular.ttf); }
+
+body { color: #000; background: #fff; margin: 0; line-height: 1.35; }
+a { color: #000; text-decoration: none; }
+img { max-width: 100%; }
+
+/* --- Tapa --- */
+.tapa { text-align: center; margin: 0; padding: 0; }
+.tapa img { width: 100%; }
+
+/* --- Cabecera --- */
+.cabecera { text-align: center; }
+/* La cabecera es una imagen de 1600 px: KOReader solo puede achicarla al ancho de página. */
+.cabecera-img { text-align: center; margin: 0.2em 0 0 0; text-indent: 0; }
+.cabecera-img img { width: 100%; }
+.lema { font-family: "Old Standard", serif; text-align: center; font-style: italic; font-size: 0.8em;
+  margin: 0.1em 0 0.3em 0; }
+.folio { font-family: "Old Standard", serif; text-align: center; font-size: 0.75em; text-transform: uppercase;
+  letter-spacing: 0.05em; border-top: 1px solid #000; border-bottom: 3px double #000;
+  padding: 0.25em 0; margin: 0 0 0.6em 0; }
+
+/* --- Títulos --- */
+.titular, .titular-chico, .nota h1, .seccion, .rotulo, .rotulo-suelto, .volanta {
+  font-family: "Old Standard", serif; }
+.titular { font-size: 1.7em; font-weight: bold; line-height: 1.1; margin: 0.1em 0 0.3em 0; }
+.titular-chico { font-size: 1.15em; font-weight: bold; line-height: 1.15; margin: 0 0 0.2em 0; }
+.volanta { font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.08em; font-weight: bold; margin: 0; }
+.copete { font-style: italic; margin: 0 0 0.4em 0; }
+.meta { font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.3em 0; }
+.sigue { font-size: 0.8em; font-weight: bold; text-align: right; margin: 0.2em 0 0 0; }
+p.texto { text-align: justify; text-indent: 1.2em; margin: 0; }
+.foto { text-align: center; margin: 0.3em 0 0.5em 0; }
+.foto img { width: 100%; }
+
+.lead { margin-bottom: 0.6em; }
+.resumen { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 0.3em 0; margin: 0.5em 0 0.7em 0; }
+
+/* --- Recuadros --- */
+.recuadro { border: 1px solid #000; padding: 0.3em 0.5em; margin: 0 0 0.7em 0; font-size: 0.85em; }
+.rotulo { font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0 0 0.3em 0; border-bottom: 1px solid #000; }
+.rotulo-suelto { font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0.6em 0 0.3em 0; border-bottom: 2px solid #000; }
+table.cifras { width: 100%; border-collapse: collapse; }
+table.cifras td { padding: 0.05em 0.2em 0.05em 0; }
+table.cifras td.n { text-align: right; font-weight: bold; padding-right: 0.6em; }
+.recuadro ul { margin: 0.2em 0 0 0; padding-left: 1em; }
+.recuadro p { margin: 0 0 0.2em 0; }
+.vereda { margin: 0 0 0.15em 0; }
+.lado { font-weight: bold; font-variant: small-caps; }
+.fuente-chica { font-size: 0.8em; }
+p.indice { margin: 0 0 0.35em 0; font-size: 0.9em; }
+
+/* --- Secciones y notas --- */
+.seccion { text-align: center; font-size: 1.5em; font-weight: bold; text-transform: uppercase;
+  letter-spacing: 0.1em; border-top: 3px double #000; border-bottom: 1px solid #000;
+  padding: 0.3em 0; margin: 0.3em 0 0.8em 0; }
+.nota-portada { border-bottom: 1px solid #000; padding: 0.4em 0; }
+.nota h1 { font-size: 1.5em; line-height: 1.15; margin: 0.2em 0 0.3em 0; }
+.nota .copete { border-left: 3px solid #000; padding-left: 0.5em; margin: 0.4em 0 0.8em 0; }
+.nota p { text-align: justify; text-indent: 1.2em; margin: 0; }
+.nota p.primero, .nota p.meta, .nota p.volanta, .nota p.foto, .nota p.copete, .nota p.fin, .nota p.fuente {
+  text-indent: 0; }
+.capitular { font-family: "Carpincho Fraktur", serif; float: left; font-size: 3.4em; line-height: 0.85;
+  margin: 0.05em 0.08em 0 0; }
+.nota p.fin { text-align: center; margin-top: 1em; }
+.nota p.fuente { font-size: 0.72em; margin-top: 0.8em; border-top: 1px solid #000; padding-top: 0.3em;
+  text-align: left; }
+.maqueta { font-size: 0.75em; border: 1px dashed #000; padding: 0.3em; margin: 0.5em 0; }
+
+/* --- Con el mate --- */
+.cita { font-family: "Old Standard", serif; font-style: italic; font-size: 1.1em; text-align: left;
+  margin: 0.4em 0 0.1em 0; text-indent: 0; }
+.cita-autor { text-align: right; font-size: 0.85em; margin: 0 0 0.6em 0; }
+.palabra { font-family: "Old Standard", serif; font-weight: bold; font-size: 1.2em; margin: 0.4em 0 0.1em 0; }
+.pron { font-weight: normal; font-size: 0.7em; }
+.acepcion { margin: 0 0 0.15em 0.8em; font-size: 0.92em; }
+.efemeride { margin: 0 0 0.35em 0; text-indent: 0; }
+.ducha { margin: 0 0 0.5em 0; padding-left: 0.6em; border-left: 2px solid #000; }
+.acertijo { margin: 0.2em 0 0.3em 0; }
+.punta { margin: 0 0 0.3em 0; text-indent: 0; }

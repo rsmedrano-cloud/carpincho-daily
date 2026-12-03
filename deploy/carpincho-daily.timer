@@ -1,0 +1,10 @@
+[Unit]
+Description=Carpincho Daily every morning
+
+[Timer]
+# Local time of this machine. Leave enough room before breakfast: an edition with the LLM takes 5-15 minutes.
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
